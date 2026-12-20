@@ -9,8 +9,6 @@ import com.simibubi.create.content.contraptions.bearing.WindmillBearingBlockEnti
 import me.moonscenty.createfurnaceengine.Config;
 import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollOptionBehaviour;
 import com.simibubi.create.foundation.utility.CreateLang;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import net.minecraft.core.BlockPos;
@@ -119,15 +117,12 @@ public class FurnaceEngineBlockEntity extends SmartBlockEntity implements IHaveG
     }
 
     private boolean hasHeatSink(BlockPos furnacePos) {
-        ResourceLocation configuredId = ResourceLocation.tryParse(Config.HEAT_SINK_BLOCK.get());
-        if (configuredId == null || !BuiltInRegistries.BLOCK.containsKey(configuredId)) return false;
-        var heatSink = BuiltInRegistries.BLOCK.get(configuredId);
         for (Direction direction : Direction.values())
-            if (level.getBlockState(furnacePos.relative(direction)).is(heatSink)) return true;
+            if (Config.isHeatSink(level.getBlockState(furnacePos.relative(direction)))) return true;
         return false;
     }
 
-    public Float getTargetAngle() {
+    public Float getTargetAngle(float partialTicks) {
         PoweredBlockEntity output = getOutput();
         if (output == null) return null;
 
@@ -136,7 +131,7 @@ public class FurnaceEngineBlockEntity extends SmartBlockEntity implements IHaveG
         Axis outputAxis = KineticBlockEntityRenderer.getRotationAxisOf(output);
         if (outputAxis == facingAxis) return null;
 
-        float angle = KineticBlockEntityRenderer.getAngleForBe(output, output.getBlockPos(), outputAxis);
+        float angle = output.getVisualAngle(partialTicks);
         if (outputAxis.isHorizontal()
             && (facingAxis == Axis.X ^ facing.getAxisDirection() == AxisDirection.POSITIVE)) angle *= -1;
         if (outputAxis == Axis.X && facing == Direction.DOWN) angle *= -1;

@@ -36,7 +36,7 @@ public class FurnaceEngineRenderer extends SafeBlockEntityRenderer<FurnaceEngine
         PoweredBlockEntity output = be.getOutput();
         if (output == null) return;
 
-        Float targetAngle = be.getTargetAngle();
+        Float targetAngle = be.getTargetAngle(partialTicks);
         if (targetAngle == null) return;
         float angle = targetAngle;
         boolean roll90 = facing.getAxis().isHorizontal()

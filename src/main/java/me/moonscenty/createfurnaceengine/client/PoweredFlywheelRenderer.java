@@ -46,6 +46,9 @@ public class PoweredFlywheelRenderer extends SafeBlockEntityRenderer<PoweredFlyw
         // The axle hugs the wheel rather than spanning the block, so both ends show the same
         // amount. Scaling along the rotation axis cannot disturb a rotation about that axis,
         // and one stretched model leaves no seam for two overlapping copies to fight over.
+        //
+        // It keeps Create's own time-based angle, since it has to line up with the shaft it joins.
+        // The wheel and the crank share the smoothed one instead, the way Create's Flywheel does.
         float stretch = (WHEEL_THICKNESS + 2f * AXLE_OVERHANG) / 16f;
         SuperByteBuffer shaft = CachedBuffers.block(KineticBlockEntityRenderer.shaft(axis));
         axial(KineticBlockEntityRenderer.standardKineticRotationTransform(shaft, be, light), axis, offset)
@@ -55,7 +58,8 @@ public class PoweredFlywheelRenderer extends SafeBlockEntityRenderer<PoweredFlyw
             .renderInto(poseStack, consumer);
 
         SuperByteBuffer wheel = CachedBuffers.block(be.getBlockState());
-        axial(KineticBlockEntityRenderer.standardKineticRotationTransform(wheel, be, light), axis, offset)
+        axial(KineticBlockEntityRenderer.kineticRotationTransform(wheel, be, axis,
+            be.getVisualAngle(partialTicks), light), axis, offset)
             .renderInto(poseStack, consumer);
     }
 

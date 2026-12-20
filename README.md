@@ -7,7 +7,7 @@ Minecraft 1.21.1용 Create 애드온입니다. Create 구버전의 Furnace Engin
 ## 요구 사항
 
 - Minecraft 1.21.1
-- NeoForge 21.1.248 이상
+- NeoForge 21.1.125 이상 (Create 버전에 따라 더 높은 버전이 필요할 수 있습니다)
 - Create 6.0.1 이상 6.1.0 이하
 
 ## 설치
@@ -42,7 +42,7 @@ Minecraft 1.21.1용 Create 애드온입니다. Create 구버전의 Furnace Engin
 - 고글과 마우스 휠을 이용한 회전 방향 설정
 - 화로 작동 상태에 따른 자동 시동 및 정지
 - 점진적인 RPM 워밍업
-- 설정 가능한 히트싱크 블록 및 출력
+- 여러 블록과 블록 태그를 지정할 수 있는 히트싱크, 설정 가능한 출력
 - Industrial Iron 스타일의 독립적인 엔진 Head 텍스처
 
 ## 워밍업
@@ -55,7 +55,15 @@ Minecraft 1.21.1용 Create 애드온입니다. Create 구버전의 Furnace Engin
 
 화로에 직접 맞닿은 6개 위치 중 하나 이상에 설정된 히트싱크 블록이 있으면 히트싱크용 출력 설정이 적용됩니다.
 
-기본 히트싱크는 `minecraft:copper_block`입니다.
+히트싱크는 여러 개를 등록할 수 있습니다. `heatSinkBlocks` 목록의 각 항목은 블록 ID이거나, `#`을 앞에 붙인 블록 태그입니다. 태그를 쓰면 항목 하나로 여러 블록을 한꺼번에 지정할 수 있습니다.
+
+```toml
+heatSinkBlocks = ["minecraft:copper_block", "minecraft:iron_block", "#c:storage_blocks/gold"]
+```
+
+설치되지 않은 모드의 블록 ID는 목록 전체를 무효로 만들지 않고 해당 항목만 무시됩니다. 여러 모드를 선택적으로 다루는 하나의 설정 파일을 공유할 수 있습니다. 목록을 비우면 히트싱크 기능이 꺼지고 항상 일반 출력 설정이 적용됩니다.
+
+기본값은 `minecraft:copper_block` 하나입니다.
 
 ## 설정
 
@@ -65,7 +73,7 @@ Minecraft 1.21.1용 Create 애드온입니다. Create 구버전의 Furnace Engin
 | --- | ---: | --- |
 | `baseRpm` | `40` | 히트싱크가 없을 때 목표 RPM |
 | `baseSuPerRpm` | `32` | 히트싱크가 없을 때 RPM당 응력 용량 |
-| `heatSinkBlock` | `minecraft:copper_block` | 히트싱크로 인식할 블록 ID |
+| `heatSinkBlocks` | `["minecraft:copper_block"]` | 히트싱크로 인식할 블록 ID 및 태그 목록 |
 | `heatSinkRpm` | `32` | 히트싱크가 있을 때 목표 RPM |
 | `heatSinkSuPerRpm` | `32` | 히트싱크가 있을 때 RPM당 응력 용량 |
 
